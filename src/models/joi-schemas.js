@@ -61,6 +61,8 @@ export const TrailArraySpec = Joi.array().items(TrailSpecPlus).label("TrailArray
 export const JwtAuth = Joi.object()
   .keys({
     success: Joi.boolean().example(true).required(),
+    name: Joi.string().required(),
     token: Joi.string().required(),
+    _id: IdSpec.required(),
   })
   .label("JwtAuth");
