@@ -52,6 +52,8 @@ export const TrailSpec = Joi.object()
   .label("Trail");
 
 export const TrailSpecPlus = TrailSpec.keys({
+  img: Joi.string().uri().allow(null),
+  imgPublicId: Joi.string().allow(null),
   _id: IdSpec,
   __v: Joi.number(),
 }).label("TrailPlus");

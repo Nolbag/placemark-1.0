@@ -5,6 +5,7 @@ const { Schema } = Mongoose;
 const trailSchema = new Schema({
   name: String,
   img: String,
+  imgPublicId: String,
   category: {
     type: String,
     enum: ["Woodland/Forest",

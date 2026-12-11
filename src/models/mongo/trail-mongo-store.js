@@ -41,7 +41,12 @@ export const trailMongoStore = {
   async updateTrail(trail, updatedTrail) {
     const trailDoc = await Trail.findOne({ _id: trail._id });
     trailDoc.name = updatedTrail.name;
-    trailDoc.img = updatedTrail.img;
+    if (updatedTrail.img !== undefined) {
+      trailDoc.img = updatedTrail.img;
+    }
+    if (updatedTrail.imgPublicId !== undefined) {
+      trailDoc.imgPublicId = updatedTrail.imgPublicId;
+    }
     trailDoc.category = updatedTrail.category;
     trailDoc.format = updatedTrail.format;
     trailDoc.difficulty = updatedTrail.difficulty;

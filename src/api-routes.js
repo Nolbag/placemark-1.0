@@ -13,4 +13,6 @@ export const apiRoutes = [
   { method: "GET", path: "/api/trails/{id}", config: trailApi.findOne },
   { method: "PUT", path: "/api/trails/{id}", config: trailApi.update },
   { method: "DELETE", path: "/api/trails/{id}", config: trailApi.deleteOne },
+  { method: "POST", path: "/api/trails/{id}/image", config: trailApi.uploadImage },
+  { method: "DELETE", path: "/api/trails/{id}/image", config: trailApi.deleteImage },
 ];

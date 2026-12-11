@@ -77,8 +77,9 @@ export const trailController = {
         const file = request.payload.imagefile;
 
         if (Object.keys(file).length > 0) {
-          const url = await imageStore.uploadImage(request.payload.imagefile);
+          const { url, publicId } = await imageStore.uploadImage(request.payload.imagefile);
           trail.img = url;
+          trail.imgPublicId = publicId;
           await db.trailStore.updateTrail(trail, trail);
         }
 

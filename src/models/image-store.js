@@ -37,7 +37,10 @@ export const imageStore = {
       ],
     });
 
-    return imageUrl;
+    return {
+      url: imageUrl,
+      publicId: response.public_id
+    };
   },
 
   deleteImage: async function (img) {
