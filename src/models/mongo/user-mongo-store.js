@@ -37,5 +37,10 @@ export const userMongoStore = {
 
   async deleteAll() {
     await User.deleteMany({});
-  }
+  },
+
+  async getUserByGithubId(githubId) {
+    const user = await User.findOne({ githubId }).lean();
+    return user;
+  },
 };
