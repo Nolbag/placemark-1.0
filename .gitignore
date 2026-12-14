@@ -123,3 +123,6 @@ dist
 
 # dotenv
 .envgit push -u origin main
+
+# temp images
+public/temp.img
