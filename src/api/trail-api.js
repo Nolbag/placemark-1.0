@@ -1,6 +1,6 @@
 import Boom from "@hapi/boom";
 import { db } from "../models/db.js";
-import { IdSpec, TrailSpec, TrailSpecPlus, TrailArraySpec } from "../models/joi-schemas.js";
+import { IdSpec, ImageQuerySpec, TrailSpec, TrailSpecPlus, TrailArraySpec } from "../models/joi-schemas.js";
 import { validationError } from "./logger.js";
 import { imageStore } from "../models/image-store.js";
 
@@ -158,22 +158,17 @@ export const trailApi = {
           return Boom.notFound("No trail with this id");
         }
 
-        if (String(trail.userid) !== String(request.auth.credentials._id)) {
-          return Boom.forbidden("You do not own this trail");
-        }
-
         const imagefile = request.payload?.imagefile;
 
         if (!imagefile || imagefile.length === 0) {
           return Boom.badRequest("An image is required");
         }
 
-        const { url, publicId } = await imageStore.uploadImage(imagefile);
+        const image = await imageStore.uploadImage(imagefile);
 
         await db.trailStore.updateTrail(trail, {
           ...trail,
-          img: url,
-          imgPublicId: publicId,
+          img: [...(trail.img ?? []), image],
         });
 
         return db.trailStore.getTrailById(request.params.id);
@@ -208,18 +203,17 @@ export const trailApi = {
           return Boom.notFound("No trail with this id");
         }
 
-        if (String(trail.userid) !== String(request.auth.credentials._id)) {
-          return Boom.forbidden("You do not own this trail");
+        const image = (trail.img ?? []).find((item) => item.publicId === request.query.publicId);
+
+        if (!image) {
+          return Boom.notFound("No image with this id");
         }
 
-        if (trail.imgPublicId) {
-          await imageStore.deleteImage(trail.imgPublicId);
-        }
+        await imageStore.deleteImage(image.publicId);
 
         await db.trailStore.updateTrail(trail, {
           ...trail,
-          img: null,
-          imgPublicId: null,
+          img: trail.img.filter((item) => item.publicId !== image.publicId),
         });
 
         return h.response().code(204);
@@ -231,6 +225,7 @@ export const trailApi = {
     description: "Delete a trail image",
     validate: {
       params: { id: IdSpec },
+      query: ImageQuerySpec,
       failAction: validationError,
     },
   },

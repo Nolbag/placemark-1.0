@@ -26,15 +26,7 @@ export const TrailSpec = Joi.object()
     name: Joi.string().example("Warren Way").required(),
 
     category: Joi.string()
-      .valid(
-        "Woodland/Forest",
-        "Hill/Mountain",
-        "Lakeside/Riverside",
-        "Bog/Moorland",
-        "Countryside/Farmland",
-        "Urban/Park",
-        "Mixed/Other",
-      )
+      .valid("Woodland/Forest", "Hill/Mountain", "Lakeside/Riverside", "Bog/Moorland", "Countryside/Farmland", "Urban/Park", "Mixed/Other")
       .example("Woodland/Forest")
       .required(),
 
@@ -52,8 +44,14 @@ export const TrailSpec = Joi.object()
   .label("Trail");
 
 export const TrailSpecPlus = TrailSpec.keys({
-  img: Joi.string().uri().allow(null),
-  imgPublicId: Joi.string().allow(null),
+  img: Joi.array()
+    .items(
+      Joi.object({
+        url: Joi.string().uri().required(),
+        publicId: Joi.string().required(),
+      })
+    )
+    .default([]),
   _id: IdSpec,
   __v: Joi.number(),
 }).label("TrailPlus");
@@ -68,3 +66,7 @@ export const JwtAuth = Joi.object()
     _id: IdSpec.required(),
   })
   .label("JwtAuth");
+
+export const ImageQuerySpec = Joi.object({
+  publicId: Joi.string().required(),
+});

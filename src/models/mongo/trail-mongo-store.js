@@ -44,9 +44,6 @@ export const trailMongoStore = {
     if (updatedTrail.img !== undefined) {
       trailDoc.img = updatedTrail.img;
     }
-    if (updatedTrail.imgPublicId !== undefined) {
-      trailDoc.imgPublicId = updatedTrail.imgPublicId;
-    }
     trailDoc.category = updatedTrail.category;
     trailDoc.format = updatedTrail.format;
     trailDoc.difficulty = updatedTrail.difficulty;
