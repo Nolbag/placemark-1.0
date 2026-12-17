@@ -1,9 +1,11 @@
 <div class="card">
-  <div class="card-image">
-    <figure class="image is-256x256">
-      <img src={{trail.img}}>
-    </figure>
-  </div>
+  {{#with (lookup trail.img 0)}}
+    <div class="card-image">
+      <figure class="image is-256x256">
+        <img src="{{url}}" alt="{{../trail.name}}">
+      </figure>
+    </div>
+  {{/with}}
 
   <div class="card-content">
     <form
